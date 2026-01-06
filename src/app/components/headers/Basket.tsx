@@ -12,7 +12,7 @@ import { Messages, serverApi } from "../../../lib/config";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import { useGlobals } from "../../hooks/useGlobals";
 import OrderService from "../../services/OrderService";
-
+//BasketProps
 interface BasketProps {
   cartItems: CartItem[];
   onAdd: (item: CartItem) => void;
