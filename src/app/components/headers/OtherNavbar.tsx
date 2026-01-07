@@ -13,7 +13,7 @@ import { CartItem } from "../../../lib/types/search";
 import { useGlobals } from "../../hooks/useGlobals";
 import { serverApi } from "../../../lib/config";
 import { Logout } from "@mui/icons-material";
-
+//OtherNavbarProps
 interface OtherNavbarProps {
   cartItems: CartItem[];
   onAdd: (item: CartItem) => void;
@@ -27,7 +27,7 @@ interface OtherNavbarProps {
   handleCloseLogout: () => void;
   handleLogoutRequest: () => void;
 }
-
+// OtherNavbar
 export default function OtherNavbar(props: OtherNavbarProps) {
   const {
     cartItems,
