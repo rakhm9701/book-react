@@ -1,4 +1,6 @@
-export const serverApi: string = `${process.env.REACT_APP_API_URL}`;
+const DEFAULT_API_URL = "https://api.booksaw.uz";
+
+export const serverApi: string = (process.env.REACT_APP_API_URL || DEFAULT_API_URL).replace(/\/+$/, "");
 
 export const Messages = {
   error1: "Something went wrong!",

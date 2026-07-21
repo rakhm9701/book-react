@@ -9,6 +9,12 @@ git fetch origin "$BRANCH"
 git checkout -B "$BRANCH" "origin/$BRANCH"
 git reset --hard "origin/$BRANCH"
 
+if [ -f .env ] && grep -Eq '147\.93\.103\.154|161\.33\.184\.92|REACT_APP_API_URL=http://' .env; then
+	echo ".env ichida eski IP yoki http:// API bor. HTTPS uchun shunday qiling:"
+	echo "REACT_APP_API_URL=https://api.booksaw.uz"
+	exit 1
+fi
+
 cleanup_docker() {
 	docker image prune -f || true
 	docker builder prune -f || true
