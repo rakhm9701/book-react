@@ -13,7 +13,7 @@ import { CartItem } from "../../../lib/types/search";
 import { useGlobals } from "../../hooks/useGlobals";
 import { serverApi } from "../../../lib/config";
 import { Logout } from "@mui/icons-material";
-//OtherNavbarProps
+
 interface OtherNavbarProps {
   cartItems: CartItem[];
   onAdd: (item: CartItem) => void;
@@ -27,7 +27,7 @@ interface OtherNavbarProps {
   handleCloseLogout: () => void;
   handleLogoutRequest: () => void;
 }
-// OtherNavbar
+
 export default function OtherNavbar(props: OtherNavbarProps) {
   const {
     cartItems,
@@ -35,7 +35,6 @@ export default function OtherNavbar(props: OtherNavbarProps) {
     onRemove,
     onDelete,
     onDeleteAll,
-    setSignupOpen,
     setLoginOpen,
     handleLogoutClick,
     anchorEl,
@@ -49,11 +48,9 @@ export default function OtherNavbar(props: OtherNavbarProps) {
     <div className={"other-navbar"}>
       <Container className={"navbar-container"}>
         <Stack className={"menu"}>
-          <Box>
-            <NavLink to={"/"}>
-              <img className={"brand-logo"} src="/icons/Booksaw.svg" alt="" />
-            </NavLink>
-          </Box>
+          <NavLink to={"/"} className={"brand"}>
+            <img className={"brand-logo"} src="/icons/Booksaw.svg" alt="Booksaw" />
+          </NavLink>
           <Stack className={"links"}>
             <Box className={"hover-line"}>
               <NavLink to="/">Home</NavLink>
@@ -84,7 +81,6 @@ export default function OtherNavbar(props: OtherNavbarProps) {
             </Box>
           </Stack>
           <Stack className={"link-basket"}>
-            {/* BASKET */}
             <Basket
               cartItems={cartItems}
               onAdd={onAdd}
@@ -93,15 +89,13 @@ export default function OtherNavbar(props: OtherNavbarProps) {
               onDeleteAll={onDeleteAll}
             />
             {!authMember ? (
-              <Box>
-                <Button
-                  variant="contained"
-                  className={"login-button"}
-                  onClick={() => setLoginOpen(true)}
-                >
-                  Login
-                </Button>
-              </Box>
+              <Button
+                variant="contained"
+                className={"login-button"}
+                onClick={() => setLoginOpen(true)}
+              >
+                Login
+              </Button>
             ) : (
               <img
                 className={"user-avatar"}
@@ -110,7 +104,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
                     ? `${serverApi}/${authMember?.memberImage}`
                     : "/icons/default-user.svg"
                 }
-                aria-haspopup={"true"}
+                alt="user"
                 onClick={handleLogoutClick}
               />
             )}
@@ -126,12 +120,6 @@ export default function OtherNavbar(props: OtherNavbarProps) {
                   overflow: "visible",
                   filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.32))",
                   mt: 1.5,
-                  "& .MuiAvatar-root": {
-                    width: 32,
-                    height: 32,
-                    ml: -0.5,
-                    mr: 1,
-                  },
                   "&:before": {
                     content: '""',
                     display: "block",
@@ -151,7 +139,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
             >
               <MenuItem onClick={handleLogoutRequest}>
                 <ListItemIcon>
-                  <Logout fontSize="small" style={{ color: "blue" }} />
+                  <Logout fontSize="small" style={{ color: "#8a4f1d" }} />
                 </ListItemIcon>
                 Logout
               </MenuItem>

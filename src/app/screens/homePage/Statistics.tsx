@@ -1,48 +1,29 @@
-import react from "react";
+import React from "react";
 import { Box, Container, Stack } from "@mui/material";
-import Divider from "../../components/divider";
+
+const stats = [
+  { icon: "/icons/1.svg", title: "10K+ Books", text: "Curated catalog" },
+  { icon: "/icons/2.svg", title: "Fast Delivery", text: "Doorstep orders" },
+  { icon: "/icons/3.svg", title: "Top Authors", text: "Trusted picks" },
+  { icon: "/icons/4.svg", title: "Library Feel", text: "Clean browsing" },
+];
 
 export default function Statistics() {
   return (
     <div className={"static-frame"}>
       <Container>
         <Stack className={"info"}>
-          <Divider height="120" width="4" bg="#A09D9D" />
-          <Stack className={"static-box"}>
-            <Box>
-              <img src="/icons/1.svg" alt="" className={"static-pic"} />
-            </Box>
-            <Box className={"static-text"}>Books</Box>
-          </Stack>
-          <Divider height="120" width="4" bg="#A09D9D" />
-          <Stack className={"static-box"}>
-            <Box>
-              <img src="/icons/2.svg" alt="" className={"static-pic"} />
-            </Box>
-            <Box className={"static-text"}>BookStore</Box>
-          </Stack>
-          <Divider height="120" width="4" bg="#A09D9D" />
-          <Stack className={"static-box"}>
-            <Box>
-              <img src="/icons/3.svg" alt="" className={"static-pic"} />
-            </Box>
-            <Box className={"static-text"}>BookDoor</Box>
-          </Stack>
-          <Divider height="120" width="4" bg="#A09D9D" />
-          <Stack className={"static-box"}>
-            <Box>
-              <img src="/icons/4.svg" alt="" className={"static-pic"} />
-            </Box>
-            <Box className={"static-text"}>Library</Box>
-          </Stack>
-          <Divider height="120" width="4" bg="#A09D9D" />
-          <Stack className={"static-box"}>
-            <Box>
-              <img src="/icons/5.svg" alt="" className={"static-pic"} />
-            </Box>
-            <Box className={"static-text"}>Flaprise</Box>
-          </Stack>
-          <Divider height="120" width="4" bg="#A09D9D" />
+          {stats.map((item) => (
+            <Stack className={"static-box"} key={item.title}>
+              <Box className={"static-icon-wrap"}>
+                <img src={item.icon} alt="" className={"static-pic"} />
+              </Box>
+              <Stack className={"static-copy"}>
+                <Box className={"static-text"}>{item.title}</Box>
+                <Box className={"static-subtext"}>{item.text}</Box>
+              </Stack>
+            </Stack>
+          ))}
         </Stack>
       </Container>
     </div>

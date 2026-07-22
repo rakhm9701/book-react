@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   Box,
   Button,
@@ -44,59 +44,51 @@ export default function HomeNavbar(props: HomeNavbarPorps) {
     handleLogoutRequest,
   } = props;
   const { authMember } = useGlobals();
-  const [memberImage, setMemberImage] = useState<string>(
-    authMember?.memberImage
-      ? `${serverApi}/${authMember.memberImage} `
-      : "/icons/default-user.svg"
-  );
-
-  /** HANDLERS **/
+  const memberImage = authMember?.memberImage
+    ? `${serverApi}/${authMember.memberImage}`
+    : "/icons/default-user.svg";
 
   return (
     <div className={"home-navbar"}>
       <Container className={"navbar-container"}>
         <Stack className={"menu"}>
-          <Box>
-            <NavLink to={"/"}>
-              <img className={"brand-logo"} src="/icons/Booksaw.svg" alt="" />
-            </NavLink>
-          </Box>
-          <Stack>
-            <Stack className={"links"}>
+          <NavLink to={"/"} className={"brand"}>
+            <img className={"brand-logo"} src="/icons/Booksaw.svg" alt="Booksaw" />
+          </NavLink>
+
+          <Stack className={"links"}>
+            <Box className={"hover-line"}>
+              <NavLink to="/" activeClassName={"underline"}>
+                Home
+              </NavLink>
+            </Box>
+            <Box className={"hover-line"}>
+              <NavLink to="/products" activeClassName={"underline"}>
+                Products
+              </NavLink>
+            </Box>
+            {authMember ? (
               <Box className={"hover-line"}>
-                <NavLink to="/" activeClassName={"underline"}>
-                  Home
+                <NavLink to="/orders" activeClassName={"underline"}>
+                  Orders
                 </NavLink>
               </Box>
+            ) : null}
+            {authMember ? (
               <Box className={"hover-line"}>
-                <NavLink to="/products" activeClassName={"underline"}>
-                  Products
+                <NavLink to="/member-page" activeClassName={"underline"}>
+                  My Page
                 </NavLink>
               </Box>
-              {authMember ? (
-                <Box className={"hover-line"}>
-                  <NavLink to="/orders" activeClassName={"underline"}>
-                    Orders
-                  </NavLink>
-                </Box>
-              ) : null}
-              {authMember ? (
-                <Box className={"hover-line"}>
-                  <NavLink to="/member-page" activeClassName={"underline"}>
-                    My Page
-                  </NavLink>
-                </Box>
-              ) : null}
-              <Box className={"hover-line"}>
-                <NavLink to="/help" activeClassName={"underline"}>
-                  Help
-                </NavLink>
-              </Box>
-            </Stack>
+            ) : null}
+            <Box className={"hover-line"}>
+              <NavLink to="/help" activeClassName={"underline"}>
+                Help
+              </NavLink>
+            </Box>
           </Stack>
 
           <Stack className={"link-basket"}>
-            {/* BASKET */}
             <Basket
               cartItems={cartItems}
               onAdd={onAdd}
@@ -105,20 +97,18 @@ export default function HomeNavbar(props: HomeNavbarPorps) {
               onDeleteAll={onDeleteAll}
             />
             {!authMember ? (
-              <Box>
-                <Button
-                  variant="contained"
-                  className={"login-button"}
-                  onClick={() => setLoginOpen(true)}
-                >
-                  Login
-                </Button>
-              </Box>
+              <Button
+                variant="contained"
+                className={"login-button"}
+                onClick={() => setLoginOpen(true)}
+              >
+                Login
+              </Button>
             ) : (
               <img
                 className={"user-avatar"}
                 src={memberImage}
-                aria-haspopup={"true"}
+                alt="user"
                 onClick={handleLogoutClick}
               />
             )}
@@ -134,12 +124,6 @@ export default function HomeNavbar(props: HomeNavbarPorps) {
                   overflow: "visible",
                   filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.32))",
                   mt: 1.5,
-                  "& .MuiAvatar-root": {
-                    width: 32,
-                    height: 32,
-                    ml: -0.5,
-                    mr: 1,
-                  },
                   "&:before": {
                     content: '""',
                     display: "block",
@@ -159,40 +143,56 @@ export default function HomeNavbar(props: HomeNavbarPorps) {
             >
               <MenuItem onClick={handleLogoutRequest}>
                 <ListItemIcon>
-                  <Logout fontSize="small" style={{ color: "blue" }} />
+                  <Logout fontSize="small" style={{ color: "#8a4f1d" }} />
                 </ListItemIcon>
                 Logout
               </MenuItem>
             </Menu>
           </Stack>
         </Stack>
+
         <Stack className={"header-frame"}>
           <Stack className={"detail"}>
+            <span className={"hero-eyebrow"}>Curated online bookstore</span>
             <Box className={"head-main-txt"}>
-              Endless Adventures Await in Every Book
+              Discover books that shape better days.
             </Box>
             <Box className={"wel-txt"}>
-              Books are the keys to endless worlds
+              Bestsellers, children&apos;s books, and self-growth picks in one
+              clean bookshop experience.
             </Box>
-            <Box>
+            <Stack className={"hero-actions"}>
               <NavLink to="/products" className={"service-txt"}>
-                Shop Now <img src="/icons/arrow-right.svg" alt="" />
+                Shop books <img src="/icons/arrow-right.svg" alt="" />
               </NavLink>
-            </Box>
-            <Box className={"signup"}>
               {!authMember ? (
                 <Button
                   variant={"contained"}
                   className={"signup-button"}
                   onClick={() => setSignupOpen(true)}
                 >
-                  SIGN UP
+                  Create account
                 </Button>
               ) : null}
-            </Box>
+            </Stack>
+            <Stack className={"hero-meta"}>
+              <span>10K+ readers</span>
+              <span>Fast delivery</span>
+              <span>Secure orders</span>
+            </Stack>
           </Stack>
+
           <Stack className={"logo-frame"}>
-            <div className={"logo-img"}></div>
+            <Stack className={"hero-book-card"}>
+              <span className={"book-label"}>Featured pick</span>
+              <img src="/img/atomicH.jpeg" alt="Atomic Habits" />
+              <Stack className={"book-info"}>
+                <strong>Atomic Habits</strong>
+                <span>Small changes, remarkable results.</span>
+              </Stack>
+            </Stack>
+            <Stack className={"floating-card top"}>New arrivals weekly</Stack>
+            <Stack className={"floating-card bottom"}>Premium book covers</Stack>
           </Stack>
         </Stack>
       </Container>

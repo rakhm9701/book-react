@@ -5,109 +5,65 @@ import styled from "styled-components";
 
 const Footers = styled.div`
   width: 100%;
-  height: 590px;
   display: flex;
-
-  background: rgb(229, 229, 229);
-  background-size: cover;
+  background: #17120d;
 `;
 
 export default function Footer() {
   const authMember = null;
 
   return (
-    <Footers>
+    <Footers className={"booksaw-footer"}>
       <Container>
-        <Stack flexDirection={"row"} sx={{ mt: "94px" }}>
-          <Stack flexDirection={"column"} style={{ width: "340px" }}>
-            <Box>
-              <img width={"100px"} src={"/icons/booksaw.svg"} alt="" />
-            </Box>
+        <Stack className={"footer-main"}>
+          <Stack className={"footer-brand"}>
+            <img src={"/icons/Booksaw.svg"} alt="Booksaw" />
             <Box className={"foot-desc-txt"}>
-              THE BOOK DISCUSSES THE CHANGES IN SOCIETY AND THE WAY YOUNG PEOPLE
-              ADAPT TO MODERN DEMANDS. IT HIGHLIGHTS HOW TO NAVIGATE SOCIAL AND
-              CULTURAL CHANGES AND THE FACTORS NECESSARY FOR THE GROWTH OF THE
-              NEW GENERATION.
+              Curated books, thoughtful recommendations, and a simple shopping
+              experience for every reader.
             </Box>
             <Box className="sns-context">
-              <img src={"/icons/facebook.svg"} alt="" />
-              <img src={"/icons/twitter.svg"} alt="" />
-              <img src={"/icons/instagram.svg"} alt="" />
-              <img src={"/icons/youtube.svg"} alt="" />
+              <img src={"/icons/facebook.svg"} alt="Facebook" />
+              <img src={"/icons/twitter.svg"} alt="Twitter" />
+              <img src={"/icons/instagram.svg"} alt="Instagram" />
+              <img src={"/icons/youtube.svg"} alt="Youtube" />
             </Box>
           </Stack>
-          <Stack sx={{ ml: "288px" }} flexDirection={"row"}>
-            <Stack>
-              <Box>
-                <Box className={"foot-category-title"}>CATEGORIES</Box>
-                <Box className={"foot-category-link"}>
-                  <Link to="/">HOME</Link>
-                  <Link to="/products">PRODUCTS</Link>
-                  {authMember && <Link to="/orders">ORDERS</Link>}
-                  <Link to="/help">HELP</Link>
-                </Box>
+
+          <Stack className={"footer-columns"}>
+            <Stack className={"footer-column"}>
+              <Box className={"foot-category-title"}>Explore</Box>
+              <Box className={"foot-category-link"}>
+                <Link to="/">Home</Link>
+                <Link to="/products">Products</Link>
+                {authMember && <Link to="/orders">Orders</Link>}
+                <Link to="/help">Help</Link>
               </Box>
             </Stack>
-            <Stack sx={{ ml: "100px" }}>
-              <Box>
-                <Box className={"foot-category-title"}>HELP</Box>
-                <Box
-                  flexDirection={"column"}
-                  sx={{ mt: "20px" }}
-                  className={"foot-category-link"}
-                  justifyContent={"space-between"}
-                >
-                  <Box flexDirection={"row"} className={"find-us"}>
-                    <div>HELP CENTER</div>
-                  </Box>
-                  <Box className={"find-us"}>
-                    <div>REPORT A PROBLEM</div>
-                  </Box>
-                  <Box className={"find-us"}>
-                    <div>SUGGESTING ERRORS</div>
-                  </Box>
-                  <Box className={"find-us"}>
-                    <div>CONTACT US</div>
-                  </Box>
-                </Box>
+            <Stack className={"footer-column"}>
+              <Box className={"foot-category-title"}>Support</Box>
+              <Box className={"foot-category-link"}>
+                <span>Help center</span>
+                <span>Report a problem</span>
+                <span>Contact us</span>
+                <span>24/7 service</span>
               </Box>
             </Stack>
-            <Stack sx={{ ml: "100px" }}>
-              <Box>
-                <Box className={"foot-category-title"}>FIND US</Box>
-                <Box
-                  flexDirection={"column"}
-                  sx={{ mt: "20px" }}
-                  className={"foot-category-link"}
-                  justifyContent={"space-between"}
-                >
-                  <Box flexDirection={"row"} className={"find-us"}>
-                    <span>L.</span>
-                    <div>DOWNTOWN, DAEJEON</div>
-                  </Box>
-                  <Box className={"find-us"}>
-                    <span>P.</span>
-                    <div>+8210 8282 9898</div>
-                  </Box>
-                  <Box className={"find-us"}>
-                    <span>E.</span>
-                    <div>BOOK@GMAIL.COM</div>
-                  </Box>
-                  <Box className={"find-us"}>
-                    <span>H.</span>
-                    <div>VISIT 24 HOURS</div>
-                  </Box>
-                </Box>
+            <Stack className={"footer-column"}>
+              <Box className={"foot-category-title"}>Find Us</Box>
+              <Box className={"foot-category-link"}>
+                <span>Daejeon, Korea</span>
+                <span>+82 10 8282 9898</span>
+                <span>book@gmail.com</span>
+                <span>Always open</span>
               </Box>
             </Stack>
           </Stack>
         </Stack>
-        <Stack
-          style={{ border: "1px solid #C5C8C9", width: "100%", opacity: "0.2" }}
-          sx={{ mt: "80px" }}
-        ></Stack>
-        <Stack className={"copyright-txt"}>
-          © COPYRIGHTS DEVEX GLOBAL, ALL RIGHTS RESERVED.
+
+        <Stack className={"footer-bottom"}>
+          <span>© Booksaw — all rights reserved.</span>
+          <span>Designed for readers.</span>
         </Stack>
       </Container>
     </Footers>
