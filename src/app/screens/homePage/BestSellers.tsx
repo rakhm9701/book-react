@@ -17,9 +17,18 @@ const bestSellersRetriever = createSelector(
 export default function PopularBooks() {
   const { bestSellers } = useSelector(bestSellersRetriever);
   const history = useHistory();
+  const featuredBook = bestSellers[0];
+  const shelfBooks = bestSellers.slice(1, 7);
 
   const chooseBookHandler = (id: string) => {
     history.push(`/products/${id}`);
+  };
+
+  const getImagePath = (product: Product) =>
+    product.productImages?.[0] ? `${serverApi}/${product.productImages[0]}` : "";
+
+  const hideBrokenImage = (event: React.SyntheticEvent<HTMLImageElement>) => {
+    event.currentTarget.style.display = "none";
   };
 
   return (
@@ -34,41 +43,82 @@ export default function PopularBooks() {
             </p>
           </Stack>
 
-          <Stack className={"cards-frame books-grid bestseller-grid"}>
-            {bestSellers.length !== 0 ? (
-              bestSellers.map((product: Product, index: number) => {
-                const imagePath = `${serverApi}/${product.productImages[0]}`;
-                return (
+          {featuredBook ? (
+            <div className={"bestseller-showcase"}>
+              <article
+                className={"shelf-feature"}
+                onClick={() => chooseBookHandler(featuredBook._id)}
+              >
+                <div className={"shelf-cover-wrap"}>
+                  <span className={"shelf-badge"}>#1 bestseller</span>
+                  <div className={"shelf-cover"}>
+                    {getImagePath(featuredBook) && (
+                      <img
+                        src={getImagePath(featuredBook)}
+                        alt=""
+                        onError={hideBrokenImage}
+                      />
+                    )}
+                  </div>
+                </div>
+
+                <div className={"shelf-copy"}>
+                  <span className={"section-kicker"}>Featured pick</span>
+                  <h3>{featuredBook.productName}</h3>
+                  <p>{featuredBook.productAuthor}</p>
+                  <div className={"shelf-meta"}>
+                    <strong>${featuredBook.productPrice}</strong>
+                    <span>
+                      <FavoriteIcon fontSize="inherit" />{" "}
+                      {featuredBook.productLikes}
+                    </span>
+                    <span>
+                      <VisibilityIcon fontSize="inherit" />{" "}
+                      {featuredBook.productViews}
+                    </span>
+                  </div>
+                  <button type="button" className={"shelf-button"}>
+                    View book details
+                  </button>
+                </div>
+              </article>
+
+              <div className={"shelf-list"}>
+                <div className={"shelf-list-head"}>
+                  <span>Top shelf</span>
+                  <strong>{bestSellers.length} books</strong>
+                </div>
+
+                {shelfBooks.map((product: Product, index: number) => (
                   <article
-                    className={`book-card ${index === 0 ? "featured" : ""}`}
+                    className={"shelf-row"}
                     key={product._id}
                     onClick={() => chooseBookHandler(product._id)}
                   >
-                    <div className={"book-cover"}>
-                      <img src={imagePath} alt={product.productName} />
-                      <span className={"book-rank"}>#{index + 1}</span>
+                    <div className={"shelf-row-cover"}>
+                      {getImagePath(product) && (
+                        <img
+                          src={getImagePath(product)}
+                          alt=""
+                          onError={hideBrokenImage}
+                        />
+                      )}
+                      <span>#{index + 2}</span>
                     </div>
-                    <div className={"book-detail"}>
-                      <span className={"book-label"}>Bestseller</span>
-                      <h3>{product.productName}</h3>
+
+                    <div className={"shelf-row-copy"}>
+                      <h4>{product.productName}</h4>
                       <p>{product.productAuthor}</p>
-                      <div className={"book-footer"}>
-                        <strong>${product.productPrice}</strong>
-                        <span>
-                          <FavoriteIcon fontSize="inherit" /> {product.productLikes}
-                        </span>
-                        <span>
-                          <VisibilityIcon fontSize="inherit" /> {product.productViews}
-                        </span>
-                      </div>
                     </div>
+
+                    <strong>${product.productPrice}</strong>
                   </article>
-                );
-              })
+                ))}
+              </div>
+            </div>
             ) : (
-              <Box className="no-data">Books are not available yet.</Box>
-            )}
-          </Stack>
+            <Box className="no-data">Books are not available yet.</Box>
+          )}
         </Stack>
       </Container>
     </div>

@@ -4,16 +4,22 @@ const list = [
   {
     productName: "Atomic Habit",
     productType: "Self growth",
+    meta: "Weekly focus",
+    description: "A practical reading path for building cleaner daily routines.",
     imagePath: "/img/events1.avif",
   },
   {
     productName: "Reader meetups",
     productType: "Community",
+    meta: "Saturday club",
+    description: "Join reader circles, author talks, and small book discussions.",
     imagePath: "/img/events2.avif",
   },
   {
     productName: "Biography picks",
     productType: "Editors choice",
+    meta: "Curated list",
+    description: "Real stories selected for ambitious readers and makers.",
     imagePath: "/img/events4.jpg",
   },
 ];
@@ -34,9 +40,13 @@ export default function Events() {
               <article className={"events-info-frame"} key={item.productName}>
                 <img src={item.imagePath} alt={item.productName} />
                 <div className={"events-desc"}>
-                  <span>{item.productType}</span>
+                  <div className={"events-tag-row"}>
+                    <span>{item.productType}</span>
+                    <em>{item.meta}</em>
+                  </div>
                   <strong>{item.productName}</strong>
-                  <p>Discover stories, authors, and collections worth reading.</p>
+                  <p>{item.description}</p>
+                  <button type="button">Explore story</button>
                 </div>
               </article>
             ))}

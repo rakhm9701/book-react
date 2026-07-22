@@ -40,15 +40,25 @@ export default function NewBooks(props: ChosenProductsProps) {
 
           <Stack className={"cards-frame books-grid new-grid"}>
             {newBooks.length !== 0 ? (
-              newBooks.map((product: Product) => {
+              newBooks.map((product: Product, index: number) => {
                 const imagePath = `${serverApi}/${product.productImages[0]}`;
                 return (
-                  <article className={"book-card new-book-card"} key={product._id}>
+                  <article
+                    className={`book-card new-book-card ${index === 0 ? "new-feature" : ""}`}
+                    key={product._id}
+                  >
                     <div
                       className={"book-cover"}
+                      data-title={product.productName}
                       onClick={() => chooseBookHandler(product._id)}
                     >
-                      <img src={imagePath} alt={product.productName} />
+                      <img
+                        src={imagePath}
+                        alt={product.productName}
+                        onError={(event) => {
+                          event.currentTarget.style.display = "none";
+                        }}
+                      />
                       <span className={"book-rank"}>{product.productSize}</span>
                     </div>
                     <div className={"book-detail"}>

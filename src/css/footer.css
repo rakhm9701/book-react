@@ -1,11 +1,91 @@
 .booksaw-footer {
-  padding: 64px 0 28px;
+  position: relative;
+  overflow: hidden;
+  padding: 42px 0 28px;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(156, 88, 31, 0.22), transparent 34%),
+    radial-gradient(circle at 86% 24%, rgba(238, 215, 180, 0.12), transparent 30%),
+    #17120d;
+}
+
+.booksaw-footer::before {
+  content: "BOOKSAW";
+  position: absolute;
+  right: -42px;
+  bottom: 30px;
+  font-family: "Libre Baskerville", serif;
+  font-size: 160px;
+  font-weight: 700;
+  letter-spacing: -8px;
+  color: rgba(255, 250, 242, 0.035);
+  pointer-events: none;
+}
+
+.booksaw-footer .MuiContainer-root {
+  position: relative;
+  z-index: 1;
+}
+
+.booksaw-footer .footer-cta {
+  margin-bottom: 52px;
+  padding: 28px 34px;
+  border: 1px solid rgba(255, 250, 242, 0.12);
+  border-radius: 34px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  background:
+    linear-gradient(135deg, rgba(255, 250, 242, 0.11), rgba(255, 250, 242, 0.03)),
+    rgba(255, 250, 242, 0.04);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+}
+
+.booksaw-footer .footer-cta span {
+  display: inline-flex;
+  width: fit-content;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(238, 215, 180, 0.13);
+  color: #e8c48b;
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.booksaw-footer .footer-cta h2 {
+  margin: 14px 0 0;
+  max-width: 640px;
+  color: #fffaf2;
+  font-family: "Libre Baskerville", serif;
+  font-size: 34px;
+  line-height: 1.18;
+}
+
+.booksaw-footer .footer-cta a {
+  padding: 15px 24px;
+  border-radius: 999px;
+  background: #fffaf2;
+  color: #21150d;
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 0 14px 30px rgba(255, 250, 242, 0.12);
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.booksaw-footer .footer-cta a:hover {
+  transform: translateY(-2px);
+  background: #e8c48b;
 }
 
 .booksaw-footer .footer-main {
   display: grid;
-  grid-template-columns: 360px 1fr;
-  gap: 90px;
+  grid-template-columns: 340px 1fr;
+  gap: 70px;
 }
 
 .booksaw-footer .footer-brand img {
@@ -31,20 +111,34 @@
   gap: 12px;
 }
 
-.sns-context img {
-  width: 36px;
-  height: 36px;
-  padding: 8px;
+.sns-context a {
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: rgba(255, 250, 242, 0.08);
+  border: 1px solid rgba(255, 250, 242, 0.1);
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.sns-context a:hover {
+  transform: translateY(-3px);
+  background: rgba(232, 196, 139, 0.18);
+}
+
+.sns-context img {
+  width: 24px;
+  height: 24px;
   filter: brightness(0) invert(1);
   opacity: 0.78;
 }
 
 .booksaw-footer .footer-columns {
   display: grid;
-  grid-template-columns: repeat(3, minmax(150px, 1fr));
-  gap: 44px;
+  grid-template-columns: repeat(4, minmax(130px, 1fr));
+  gap: 30px;
 }
 
 .foot-category-title {
@@ -99,9 +193,64 @@
   color: rgba(255, 250, 242, 0.62);
 }
 
+.booksaw-footer .footer-mini-card {
+  padding: 22px;
+  border-radius: 28px;
+  background:
+    linear-gradient(145deg, rgba(232, 196, 139, 0.18), rgba(255, 250, 242, 0.04)),
+    rgba(255, 250, 242, 0.05);
+  border: 1px solid rgba(255, 250, 242, 0.1);
+}
+
+.booksaw-footer .footer-mini-card span {
+  color: #e8c48b;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+
+.booksaw-footer .footer-mini-card strong {
+  margin-top: 16px;
+  color: #fffaf2;
+  font-family: "Libre Baskerville", serif;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.booksaw-footer .footer-mini-card a {
+  margin-top: 22px;
+  color: rgba(255, 250, 242, 0.76);
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 @media (max-width: 900px) {
   .booksaw-footer {
     padding: 44px 0 24px;
+  }
+
+  .booksaw-footer::before {
+    font-size: 92px;
+    right: -24px;
+    bottom: 120px;
+  }
+
+  .booksaw-footer .footer-cta {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    border-radius: 26px;
+  }
+
+  .booksaw-footer .footer-cta h2 {
+    font-size: 26px;
+  }
+
+  .booksaw-footer .footer-cta a {
+    width: fit-content;
   }
 
   .booksaw-footer .footer-main {
@@ -110,11 +259,21 @@
   }
 
   .booksaw-footer .footer-columns {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
   }
 
   .booksaw-footer .footer-bottom {
     flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .booksaw-footer .footer-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .booksaw-footer .footer-cta h2 {
+    font-size: 23px;
   }
 }

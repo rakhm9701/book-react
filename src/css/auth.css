@@ -1,0 +1,231 @@
+.auth-modal-card {
+  position: relative;
+  width: min(980px, calc(100vw - 40px));
+  min-height: 560px;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid rgba(82, 55, 35, 0.14);
+  border-radius: 34px;
+  background: #fffaf2;
+  box-shadow: 0 34px 110px rgba(35, 24, 17, 0.28);
+  outline: none;
+}
+
+.auth-modal-card.login {
+  min-height: 500px;
+}
+
+.auth-close {
+  position: absolute !important;
+  top: 18px;
+  right: 18px;
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  color: #231811 !important;
+  background: rgba(255, 250, 242, 0.86) !important;
+  border: 1px solid rgba(82, 55, 35, 0.12) !important;
+  box-shadow: 0 10px 22px rgba(35, 24, 17, 0.08);
+}
+
+.auth-visual {
+  position: relative;
+  padding: 34px;
+  justify-content: flex-end;
+  overflow: hidden;
+  color: #fffaf2;
+  background:
+    linear-gradient(180deg, rgba(35, 24, 17, 0.08), rgba(35, 24, 17, 0.66)),
+    #1f1711;
+}
+
+.auth-visual::after {
+  content: "BOOKSAW";
+  position: absolute;
+  left: 26px;
+  bottom: -8px;
+  color: rgba(255, 250, 242, 0.08);
+  font-size: 92px;
+  line-height: 1;
+  font-weight: 950;
+  letter-spacing: -6px;
+}
+
+.auth-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.74;
+}
+
+.auth-visual span,
+.auth-visual h3 {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-visual span {
+  width: fit-content;
+  padding: 9px 13px;
+  border-radius: 999px;
+  color: #231811;
+  background: #f0d39b;
+  font-size: 12px;
+  font-weight: 950;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.auth-visual h3 {
+  max-width: 440px;
+  margin: 18px 0 0;
+  color: #fffaf2;
+  font-size: 46px;
+  line-height: 1.02;
+  font-weight: 950;
+  letter-spacing: -1.8px;
+}
+
+.auth-form-panel {
+  padding: 70px 54px 54px;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 86% 14%, rgba(240, 211, 155, 0.28), transparent 28%),
+    #fffaf2;
+}
+
+.auth-kicker {
+  color: #8a4f1d;
+  font-size: 12px;
+  font-weight: 950;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.auth-form-panel h2 {
+  margin: 14px 0 10px;
+  color: #231811;
+  font-size: 40px;
+  line-height: 1.08;
+  font-weight: 950;
+  letter-spacing: -1.4px;
+}
+
+.auth-form-panel p {
+  margin: 0 0 26px;
+  color: #75685e;
+  font-size: 15px;
+  line-height: 1.7;
+  font-weight: 650;
+}
+
+.auth-input {
+  width: 100%;
+  margin-bottom: 14px !important;
+}
+
+.auth-input .MuiOutlinedInput-root {
+  border-radius: 18px;
+  background: #ffffff;
+  font-family: "Poppins", sans-serif;
+}
+
+.auth-input .MuiOutlinedInput-root fieldset {
+  border-color: rgba(82, 55, 35, 0.18);
+}
+
+.auth-input .MuiOutlinedInput-root:hover fieldset,
+.auth-input .MuiOutlinedInput-root.Mui-focused fieldset {
+  border-color: #8a4f1d;
+}
+
+.auth-input .MuiInputLabel-root {
+  color: #b58a5d;
+  font-family: "Poppins", sans-serif;
+}
+
+.auth-submit {
+  height: 50px;
+  width: fit-content;
+  margin-top: 12px !important;
+  padding: 0 22px !important;
+  border-radius: 999px !important;
+  color: #fffaf2 !important;
+  background: #1f1711 !important;
+  font-size: 14px !important;
+  font-weight: 950 !important;
+  text-transform: none !important;
+  box-shadow: 0 18px 36px rgba(35, 24, 17, 0.2) !important;
+}
+
+.auth-submit svg {
+  color: #f0d39b;
+}
+
+.auth-submit.Mui-disabled {
+  color: rgba(255, 250, 242, 0.58) !important;
+  background: #8f8277 !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+}
+
+.auth-submit.Mui-disabled svg {
+  color: rgba(255, 250, 242, 0.58);
+}
+
+.auth-switch {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  color: #75685e;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.auth-switch button {
+  padding: 0;
+  border: none;
+  color: #8a4f1d;
+  background: transparent;
+  font: inherit;
+  font-weight: 950;
+  cursor: pointer;
+}
+
+.auth-switch button:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .auth-modal-card,
+  .auth-modal-card.login {
+    width: min(430px, calc(100vw - 24px));
+    min-height: auto;
+    grid-template-columns: 1fr;
+    border-radius: 28px;
+  }
+
+  .auth-visual {
+    min-height: 220px;
+    padding: 24px;
+  }
+
+  .auth-visual h3 {
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+
+  .auth-form-panel {
+    padding: 34px 24px 28px;
+  }
+
+  .auth-form-panel h2 {
+    font-size: 32px;
+  }
+}

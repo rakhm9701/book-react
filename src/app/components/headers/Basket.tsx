@@ -144,13 +144,19 @@ export default function Basket(props: BasketProps) {
         <Stack className={"basket-frame"}>
           <Box className={"all-check-box"}>
             {cartItems.length === 0 ? (
-              <div>Cart is empty!</div>
+              <div className={"cart-empty"}>
+                <ShoppingCartIcon />
+                <strong>Your cart is empty</strong>
+                <span>Add books and they will appear here.</span>
+              </div>
             ) : (
-              <Stack flexDirection={"row"}>
-                <div>Cart Products:</div>
+              <Stack className={"cart-head"}>
+                <div>
+                  <strong>Cart products</strong>
+                  <span>{cartItems.length} item(s)</span>
+                </div>
                 <DeleteForeverIcon
-                  sx={{ marginLeft: "5px", cursor: "pointer" }}
-                  color={"primary"}
+                  className={"cart-clear"}
                   onClick={() => onDeleteAll()}
                 />
               </Stack>
@@ -163,18 +169,12 @@ export default function Basket(props: BasketProps) {
                 const imagePath = `${serverApi}/${item.image}`;
                 return (
                   <Box className={"basket-info-box"} key={item._id}>
-                    <div className={"cancel-btn"}>
-                      <CancelIcon
-                        color={"primary"}
-                        onClick={() => onDelete(item)}
-                      />
-                    </div>
                     <img src={imagePath} alt="" className={"product-img"} />
-                    <span className={"product-name"}>{item.name}</span>
-                    <p className={"product-price"}>
-                      ${item.price} x {item.quantity}
-                    </p>
-                    <Box sx={{ minWidth: 120 }}>
+                    <Box className={"cart-item-copy"}>
+                      <span className={"product-name"}>{item.name}</span>
+                      <p className={"product-price"}>
+                        ${item.price} × {item.quantity}
+                      </p>
                       <div className="col-2">
                         <button
                           onClick={() => onRemove(item)}
@@ -187,6 +187,13 @@ export default function Basket(props: BasketProps) {
                         </button>
                       </div>
                     </Box>
+                    <button
+                      type="button"
+                      className={"cancel-btn"}
+                      onClick={() => onDelete(item)}
+                    >
+                      <CancelIcon />
+                    </button>
                   </Box>
                 );
               })}
@@ -195,7 +202,9 @@ export default function Basket(props: BasketProps) {
           {cartItems.length !== 0 ? (
             <Box className={"basket-order"}>
               <span className={"price"}>
-                Total: ${totalPrice} ({itemsPrice} + {shippingCost})
+                <small>Total</small>
+                <strong>${totalPrice}</strong>
+                <em>Books ${itemsPrice} + shipping ${shippingCost}</em>
               </span>
               <Button
                 onClick={procceedOrderHandler}

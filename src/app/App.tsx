@@ -102,6 +102,8 @@ function App() {
       <AuthenticationModal
         signupOpen={signupOpen}
         loginOpen={loginOpen}
+        setSignupOpen={setSignupOpen}
+        setLoginOpen={setLoginOpen}
         handleSignupClose={handleSignupClose}
         handleLoginClose={handleLoginClose}
       />

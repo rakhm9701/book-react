@@ -35,6 +35,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
     onRemove,
     onDelete,
     onDeleteAll,
+    setSignupOpen,
     setLoginOpen,
     handleLogoutClick,
     anchorEl,
@@ -89,13 +90,22 @@ export default function OtherNavbar(props: OtherNavbarProps) {
               onDeleteAll={onDeleteAll}
             />
             {!authMember ? (
-              <Button
-                variant="contained"
-                className={"login-button"}
-                onClick={() => setLoginOpen(true)}
-              >
-                Login
-              </Button>
+              <Stack className={"auth-actions"}>
+                <Button
+                  variant="contained"
+                  className={"login-button ghost"}
+                  onClick={() => setLoginOpen(true)}
+                >
+                  Login
+                </Button>
+                <Button
+                  variant="contained"
+                  className={"join-button"}
+                  onClick={() => setSignupOpen(true)}
+                >
+                  Join free
+                </Button>
+              </Stack>
             ) : (
               <img
                 className={"user-avatar"}

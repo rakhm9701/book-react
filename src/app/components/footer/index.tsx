@@ -15,6 +15,14 @@ export default function Footer() {
   return (
     <Footers className={"booksaw-footer"}>
       <Container>
+        <Stack className={"footer-cta"}>
+          <Box>
+            <span>Booksaw club</span>
+            <h2>Keep discovering books worth finishing.</h2>
+          </Box>
+          <Link to="/products">Browse shelves</Link>
+        </Stack>
+
         <Stack className={"footer-main"}>
           <Stack className={"footer-brand"}>
             <img src={"/icons/Booksaw.svg"} alt="Booksaw" />
@@ -23,10 +31,18 @@ export default function Footer() {
               experience for every reader.
             </Box>
             <Box className="sns-context">
-              <img src={"/icons/facebook.svg"} alt="Facebook" />
-              <img src={"/icons/twitter.svg"} alt="Twitter" />
-              <img src={"/icons/instagram.svg"} alt="Instagram" />
-              <img src={"/icons/youtube.svg"} alt="Youtube" />
+              <a href="/" aria-label="Facebook">
+                <img src={"/icons/facebook.svg"} alt="" />
+              </a>
+              <a href="/" aria-label="Twitter">
+                <img src={"/icons/twitter.svg"} alt="" />
+              </a>
+              <a href="/" aria-label="Instagram">
+                <img src={"/icons/instagram.svg"} alt="" />
+              </a>
+              <a href="/" aria-label="Youtube">
+                <img src={"/icons/youtube.svg"} alt="" />
+              </a>
             </Box>
           </Stack>
 
@@ -57,6 +73,11 @@ export default function Footer() {
                 <span>book@gmail.com</span>
                 <span>Always open</span>
               </Box>
+            </Stack>
+            <Stack className={"footer-column footer-mini-card"}>
+              <span>Today’s shelf</span>
+              <strong>Bestsellers, kids books, and self-growth picks.</strong>
+              <Link to="/products">Start browsing</Link>
             </Stack>
           </Stack>
         </Stack>

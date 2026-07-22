@@ -1,5 +1,5 @@
 import { ChangeEvent, useEffect, useState } from "react";
-import { Box, Button, Card, Container, Select, Stack } from "@mui/material";
+import { Box, Button, Card, Container, Stack } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import MonetizationOnIcon from "@mui/icons-material/MonetizationOn";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
@@ -100,90 +100,33 @@ export default function Products(props: ProductsProps) {
               Book Store
             </Box>
             <Stack className="product-seach">
-              <Box
-                width={"255px"}
-                height={"11px"}
-                sx={{ display: "flex", alignItems: "center" }}
+              <input
+                type={"search"}
+                placeholder={"Type here"}
+                className={"search-input"}
+                value={searchText}
+                onChange={(e) => setSearchtext(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") searchProductHandler();
+                }}
+              />
+              <Button
+                className="search-btn"
+                variant={"contained"}
+                onClick={searchProductHandler}
               >
-                <input
-                  type={"search"}
-                  placeholder={"Type here"}
-                  className={"search-input"}
-                  value={searchText}
-                  onChange={(e) => setSearchtext(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") searchProductHandler();
-                  }}
-                  style={{
-                    outline: "none",
-                    paddingRight: "120px",
-                    paddingLeft: "10px",
-                    boxSizing: "border-box",
-                    border: "1px solid rgb(255, 255, 255)",
-                    borderRadius: "18.5px",
-                    boxShadow: "0px 4px 4px 0px rgba(213, 213, 213, 0.25)",
-                    background: "rgb(255, 252, 252)",
-                  }}
-                />
-              </Box>
-              <Box
-                width={"106px"}
-                height={"32px"}
-                sx={{ display: "flex", alignItems: "center" }}
-              >
-                <Button
-                  sx={{ display: "flex", alignItems: "center" }}
-                  variant={"contained"}
-                  color={"error"}
-                  onClick={searchProductHandler}
-                  style={{
-                    width: "106px",
-                    height: "32px",
-                    borderRadius: "35px",
-                    display: "flex",
-                    flexDirection: "row",
-                    justifyContent: "space-around",
-                    alignItems: "center",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "58px",
-                      height: "17px",
-                      display: "flex",
-                      alignItems: "center",
-                    }}
-                  >
-                    Search
-                  </div>
-                  <div
-                    style={{
-                      width: "13px",
-                      height: "14px",
-                      display: "flex",
-                      alignItems: "center",
-                    }}
-                  >
-                    <SearchIcon />
-                  </div>
-                </Button>
-              </Box>
+                <span>Search</span>
+                <SearchIcon />
+              </Button>
             </Stack>
           </Stack>
           <Stack className="product-category">
             <span>Sort By</span>
-            <Select
-              className="category-main"
-              defaultValue="New"
-              style={{ width: 100 }}
-            >
+            <Stack className="sort-actions">
               <Button
-                variant={"contained"}
-                className={"order"}
-                value="New"
-                color={
-                  productSearch.order === "createdAt" ? "error" : "inherit"
-                }
+                className={`sort-pill ${
+                  productSearch.order === "createdAt" ? "active" : ""
+                }`}
                 onClick={() => {
                   searchOrderHandler("createdAt");
                 }}
@@ -191,12 +134,9 @@ export default function Products(props: ProductsProps) {
                 New
               </Button>
               <Button
-                variant={"contained"}
-                className={"order"}
-                value="Price"
-                color={
-                  productSearch.order === "productPrice" ? "error" : "inherit"
-                }
+                className={`sort-pill ${
+                  productSearch.order === "productPrice" ? "active" : ""
+                }`}
                 onClick={() => {
                   searchOrderHandler("productPrice");
                 }}
@@ -204,19 +144,16 @@ export default function Products(props: ProductsProps) {
                 Price
               </Button>
               <Button
-                variant={"contained"}
-                className={"order"}
-                value="Views"
-                color={
-                  productSearch.order === "productViews" ? "error" : "inherit"
-                }
+                className={`sort-pill ${
+                  productSearch.order === "productViews" ? "active" : ""
+                }`}
                 onClick={() => {
                   searchOrderHandler("productViews");
                 }}
               >
                 Views
               </Button>
-            </Select>
+            </Stack>
           </Stack>
           <Stack className="dishes-filter-section">
             <Stack className="dishes-filter-box">
@@ -339,6 +276,7 @@ export default function Products(props: ProductsProps) {
                     >
                       <Stack
                         className="product-img"
+                        data-title={product.productName}
                         sx={{
                           backgroundImage: `url(${imagePath})`,
                           backgroundSize: "cover",
@@ -430,10 +368,10 @@ export default function Products(props: ProductsProps) {
             <Card className="quote-boxs">
               <Box className="quote-box">
                 <span>
-                  "The More That you read,the more things you will know. The
-                  more that you learn, the more place you wil go. "
+                  "The more that you read, the more things you will know. The
+                  more that you learn, the more places you will go."
                 </span>
-                <h3>Dr.Seuss</h3>
+                <h3>Dr. Seuss</h3>
               </Box>
             </Card>
           </Stack>

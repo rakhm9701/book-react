@@ -14,9 +14,18 @@ const kidsBooksRetriever = createSelector(retrieveKidsBooks, (kidsBooks) => ({
 export default function Children() {
   const history = useHistory();
   const { kidsBooks } = useSelector(kidsBooksRetriever);
+  const featuredKidBook = kidsBooks[0];
+  const kidPicks = kidsBooks.slice(1, 5);
 
   const chooseBookHandler = (id: string) => {
     history.push(`/products/${id}`);
+  };
+
+  const getImagePath = (product: Product) =>
+    product.productImages?.[0] ? `${serverApi}/${product.productImages[0]}` : "";
+
+  const hideBrokenImage = (event: React.SyntheticEvent<HTMLImageElement>) => {
+    event.currentTarget.style.display = "none";
   };
 
   return (
@@ -28,35 +37,72 @@ export default function Children() {
             <Box className={"category-title"}>Kids Bestsellers</Box>
           </Stack>
 
-          <Stack className={"cards-frame horizontal-books"}>
-            {kidsBooks.length !== 0 ? (
-              kidsBooks.map((product: Product) => {
-                const imagePath = `${serverApi}/${product.productImages[0]}`;
-                const oldPrice = Math.floor(product.productPrice * 1.3);
-                return (
+          {featuredKidBook ? (
+            <div className={"kids-showcase"}>
+              <article
+                className={"kids-hero-card"}
+                onClick={() => chooseBookHandler(featuredKidBook._id)}
+              >
+                <span className={"kids-shape one"} />
+                <span className={"kids-shape two"} />
+                <span className={"kids-shape three"} />
+
+                <div className={"kids-hero-copy"}>
+                  <span>Kids corner</span>
+                  <h3>Build a tiny library for big imaginations.</h3>
+                  <p>
+                    Playful stories, bright covers and simple picks for young
+                    readers.
+                  </p>
+                  <button type="button">Explore kids books</button>
+                </div>
+
+                <div className={"kids-feature-book"}>
+                  <div className={"kids-feature-cover"}>
+                    {getImagePath(featuredKidBook) && (
+                      <img
+                        src={getImagePath(featuredKidBook)}
+                        alt=""
+                        onError={hideBrokenImage}
+                      />
+                    )}
+                  </div>
+                  <strong>{featuredKidBook.productName}</strong>
+                  <small>{featuredKidBook.productAuthor}</small>
+                </div>
+              </article>
+
+              <div className={"kids-picks"}>
+                {kidPicks.map((product: Product, index: number) => (
                   <article
-                    className={"kids-card"}
+                    className={"kids-pick-card"}
                     key={product._id}
                     onClick={() => chooseBookHandler(product._id)}
                   >
-                    <div className={"kids-cover"}>
-                      <img src={imagePath} alt={product.productName} />
+                    <div className={"kids-pick-cover"}>
+                      {getImagePath(product) && (
+                        <img
+                          src={getImagePath(product)}
+                          alt=""
+                          onError={hideBrokenImage}
+                        />
+                      )}
+                      <span>{index + 1}</span>
                     </div>
-                    <div className={"kids-detail"}>
-                      <h3>{product.productName}</h3>
+
+                    <div className={"kids-pick-copy"}>
+                      <h4>{product.productName}</h4>
                       <p>{product.productAuthor}</p>
-                      <div className={"price-row"}>
-                        <span>${oldPrice}</span>
-                        <strong>${product.productPrice}</strong>
-                      </div>
                     </div>
+
+                    <strong>${product.productPrice}</strong>
                   </article>
-                );
-              })
+                ))}
+              </div>
+            </div>
             ) : (
-              <Box className="no-data">Kids books are not available yet.</Box>
-            )}
-          </Stack>
+            <Box className="no-data">Kids books are not available yet.</Box>
+          )}
         </Stack>
       </Container>
     </div>

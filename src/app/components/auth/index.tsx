@@ -3,53 +3,53 @@ import { makeStyles } from "@material-ui/core/styles";
 import Modal from "@material-ui/core/Modal";
 import Backdrop from "@material-ui/core/Backdrop";
 import Fade from "@material-ui/core/Fade";
-import { Fab, Stack, TextField } from "@mui/material";
-import styled from "styled-components";
+import { Button, IconButton, Stack, TextField } from "@mui/material";
 import LoginIcon from "@mui/icons-material/Login";
+import CloseIcon from "@mui/icons-material/Close";
 import { T } from "../../../lib/types/common";
 import { Messages } from "../../../lib/config";
 import { LoginInput, MemberInput } from "../../../lib/types/member";
 import MemberService from "../../services/MemberService";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import { useGlobals } from "../../hooks/useGlobals";
+import "../../../css/auth.css";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(() => ({
   modal: {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
   },
-  paper: {
-    backgroundColor: theme.palette.background.paper,
-    border: "2px solid #000",
-    boxShadow: theme.shadows[5],
-    padding: theme.spacing(2, 2, 2),
-  },
 }));
-
-const ModalImg = styled.img`
-  width: 62%;
-  height: 100%;
-  border-radius: 10px;
-  background: #000;
-  margin-top: 9px;
-  margin-left: 10px;
-`;
 
 interface AuthenticationModalProps {
   signupOpen: boolean;
   loginOpen: boolean;
+  setSignupOpen: (isOpen: boolean) => void;
+  setLoginOpen: (isOpen: boolean) => void;
   handleSignupClose: () => void;
   handleLoginClose: () => void;
 }
 
 export default function AuthenticationModal(props: AuthenticationModalProps) {
-  const { signupOpen, loginOpen, handleSignupClose, handleLoginClose } = props;
+  const {
+    signupOpen,
+    loginOpen,
+    setSignupOpen,
+    setLoginOpen,
+    handleSignupClose,
+    handleLoginClose,
+  } = props;
   const classes = useStyles();
   const [memberNick, setMemberNick] = useState<string>("");
   const [memberPhone, setmemberPhone] = useState<string>("");
   const [memberPassword, setMemberPassword] = useState<string>("");
   const { setAuthMember } = useGlobals();
+  const isSignupReady =
+    memberNick.trim() !== "" &&
+    memberPhone.trim() !== "" &&
+    memberPassword.trim() !== "";
+  const isLoginReady = memberNick.trim() !== "" && memberPassword.trim() !== "";
 
   /** HANDLERS **/
 
@@ -64,22 +64,30 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
   };
 
   const handlePasswordKeyDown = (e: T) => {
-    if (e.key === "Enter" && signupOpen) {
+    if (e.key === "Enter" && signupOpen && isSignupReady) {
       handleSingupRequest().then();
     } else {
-      if (e.key === "Enter" && loginOpen) {
+      if (e.key === "Enter" && loginOpen && isLoginReady) {
         handleLoginRequest().then();
       }
     }
+  };
+
+  const openLoginModal = () => {
+    setSignupOpen(false);
+    setLoginOpen(true);
+  };
+
+  const openSignupModal = () => {
+    setLoginOpen(false);
+    setSignupOpen(true);
   };
 
   // handleSingupRequest
   const handleSingupRequest = async () => {
     try {
       console.log("inputs:", memberNick, memberPhone, memberPassword);
-      const isFullfill =
-        memberNick !== "" && memberPhone !== "" && memberPassword !== "";
-      if (!isFullfill) throw new Error(Messages.error3);
+      if (!isSignupReady) throw new Error(Messages.error3);
 
       const signupInput: MemberInput = {
         memberNick: memberNick,
@@ -95,7 +103,6 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       handleSignupClose();
     } catch (err) {
       console.log(err);
-      handleSignupClose();
       sweetErrorHandling(err).then();
     }
   };
@@ -103,8 +110,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
   // handleLoginRequest
   const handleLoginRequest = async () => {
     try {
-      const isFullfill = memberNick !== "" && memberPassword !== "";
-      if (!isFullfill) throw new Error(Messages.error3);
+      if (!isLoginReady) throw new Error(Messages.error3);
 
       const loginInput: LoginInput = {
         memberNick: memberNick,
@@ -118,7 +124,6 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       handleLoginClose();
     } catch (err) {
       console.log(err);
-      handleLoginClose();
       sweetErrorHandling(err).then();
     }
   };
@@ -138,44 +143,56 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
         }}
       >
         <Fade in={signupOpen}>
-          <Stack
-            className={classes.paper}
-            direction={"row"}
-            sx={{ width: "800px" }}
-          >
-            <ModalImg src={"/img/auth.webp"} alt="camera" />
-            <Stack sx={{ marginLeft: "69px", alignItems: "center" }}>
-              <h2>Signup Form</h2>
+          <Stack className={"auth-modal-card"} direction={"row"}>
+            <IconButton className={"auth-close"} onClick={handleSignupClose}>
+              <CloseIcon />
+            </IconButton>
+            <Stack className={"auth-visual"}>
+              <img src={"/img/auth.webp"} alt="" />
+              <span>Booksaw account</span>
+              <h3>Join readers who collect better books.</h3>
+            </Stack>
+            <Stack className={"auth-form-panel"}>
+              <span className={"auth-kicker"}>Create account</span>
+              <h2>Start your reading shelf.</h2>
+              <p>Save books, build your cart, and track your orders.</p>
               <TextField
-                sx={{ marginTop: "7px" }}
-                id="outlined-basic"
+                className={"auth-input"}
+                id="signup-username"
                 label="username"
                 variant="outlined"
                 onChange={handleUserName}
               />
               <TextField
-                sx={{ my: "17px" }}
-                id="outlined-basic"
+                className={"auth-input"}
+                id="signup-phone"
                 label="phone number"
                 variant="outlined"
                 onChange={handlePhone}
               />
               <TextField
-                id="outlined-basic"
+                className={"auth-input"}
+                id="signup-password"
                 label="password"
                 variant="outlined"
+                type={"password"}
                 onChange={handlePassword}
                 onKeyDown={handlePasswordKeyDown}
               />
-              <Fab
-                sx={{ marginTop: "30px", width: "120px" }}
-                variant="extended"
-                color="primary"
+              <Button
+                className={"auth-submit"}
                 onClick={handleSingupRequest}
+                startIcon={<LoginIcon />}
+                disabled={!isSignupReady}
               >
-                <LoginIcon sx={{ mr: 1 }} />
-                Signup
-              </Fab>
+                Create account
+              </Button>
+              <div className={"auth-switch"}>
+                Already have an account?
+                <button type="button" onClick={openLoginModal}>
+                  Login
+                </button>
+              </div>
             </Stack>
           </Stack>
         </Fade>
@@ -194,51 +211,53 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
         }}
       >
         <Fade in={loginOpen}>
-          <Stack
-            className={classes.paper}
-            direction={"row"}
-            sx={{ width: "700px" }}
-          >
-            <ModalImg src={"/img/auth.webp"} alt="camera" />
-            <Stack
-              sx={{
-                marginLeft: "65px",
-                marginTop: "25px",
-                alignItems: "center",
-              }}
-            >
-              <h2>Login Form</h2>
+          <Stack className={"auth-modal-card login"} direction={"row"}>
+            <IconButton className={"auth-close"} onClick={handleLoginClose}>
+              <CloseIcon />
+            </IconButton>
+            <Stack className={"auth-visual"}>
+              <img src={"/img/auth.webp"} alt="" />
+              <span>Welcome back</span>
+              <h3>Your next favorite book is waiting.</h3>
+            </Stack>
+            <Stack className={"auth-form-panel"}>
+              <span className={"auth-kicker"}>Member login</span>
+              <h2>Welcome back.</h2>
+              <p>Log in to continue shopping and manage your orders.</p>
               <TextField
-                id="outlined-basic"
+                className={"auth-input"}
+                id="login-username"
                 label="username"
                 variant="outlined"
-                sx={{ my: "10px" }}
                 onChange={handleUserName}
               />
               <TextField
-                id={"outlined-basic"}
+                className={"auth-input"}
+                id={"login-password"}
                 label={"password"}
                 variant={"outlined"}
                 type={"password"}
                 onChange={handlePassword}
                 onKeyDown={handlePasswordKeyDown}
               />
-              <Fab
-                sx={{ marginTop: "27px", width: "120px" }}
-                variant={"extended"}
-                color={"primary"}
+              <Button
+                className={"auth-submit"}
                 onClick={handleLoginRequest}
+                startIcon={<LoginIcon />}
+                disabled={!isLoginReady}
               >
-                <LoginIcon sx={{ mr: 1 }} />
                 Login
-              </Fab>
+              </Button>
+              <div className={"auth-switch"}>
+                Don&apos;t have an account?
+                <button type="button" onClick={openSignupModal}>
+                  Sign up
+                </button>
+              </div>
             </Stack>
           </Stack>
         </Fade>
       </Modal>
     </div>
   );
-}
-function sweeetErrorhandle(err: unknown) {
-  throw new Error("Function not implemented.");
 }

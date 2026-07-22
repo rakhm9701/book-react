@@ -97,13 +97,22 @@ export default function HomeNavbar(props: HomeNavbarPorps) {
               onDeleteAll={onDeleteAll}
             />
             {!authMember ? (
-              <Button
-                variant="contained"
-                className={"login-button"}
-                onClick={() => setLoginOpen(true)}
-              >
-                Login
-              </Button>
+              <Stack className={"auth-actions"}>
+                <Button
+                  variant="contained"
+                  className={"login-button ghost"}
+                  onClick={() => setLoginOpen(true)}
+                >
+                  Login
+                </Button>
+                <Button
+                  variant="contained"
+                  className={"join-button"}
+                  onClick={() => setSignupOpen(true)}
+                >
+                  Join free
+                </Button>
+              </Stack>
             ) : (
               <img
                 className={"user-avatar"}
@@ -155,12 +164,16 @@ export default function HomeNavbar(props: HomeNavbarPorps) {
           <Stack className={"detail"}>
             <span className={"hero-eyebrow"}>Curated online bookstore</span>
             <Box className={"head-main-txt"}>
-              Discover books that shape better days.
+              Find your next great read without the noise.
             </Box>
             <Box className={"wel-txt"}>
-              Bestsellers, children&apos;s books, and self-growth picks in one
-              clean bookshop experience.
+              A calm digital bookstore for bestsellers, kids stories, and
+              self-growth picks — curated so every shelf feels useful.
             </Box>
+            <Stack className={"hero-search-card"}>
+              <span>Search by mood, author, or title</span>
+              <NavLink to="/products">Browse collection</NavLink>
+            </Stack>
             <Stack className={"hero-actions"}>
               <NavLink to="/products" className={"service-txt"}>
                 Shop books <img src="/icons/arrow-right.svg" alt="" />
@@ -176,13 +189,15 @@ export default function HomeNavbar(props: HomeNavbarPorps) {
               ) : null}
             </Stack>
             <Stack className={"hero-meta"}>
-              <span>10K+ readers</span>
-              <span>Fast delivery</span>
-              <span>Secure orders</span>
+              <span>Bestsellers</span>
+              <span>Kids corner</span>
+              <span>Self-growth</span>
             </Stack>
           </Stack>
 
           <Stack className={"logo-frame"}>
+            <div className={"hero-orbit one"} />
+            <div className={"hero-orbit two"} />
             <Stack className={"hero-book-card"}>
               <span className={"book-label"}>Featured pick</span>
               <img src="/img/atomicH.jpeg" alt="Atomic Habits" />
@@ -191,8 +206,16 @@ export default function HomeNavbar(props: HomeNavbarPorps) {
                 <span>Small changes, remarkable results.</span>
               </Stack>
             </Stack>
-            <Stack className={"floating-card top"}>New arrivals weekly</Stack>
-            <Stack className={"floating-card bottom"}>Premium book covers</Stack>
+            <Stack className={"hero-mini-book left"}>
+              <span>01</span>
+              <strong>New releases</strong>
+            </Stack>
+            <Stack className={"hero-mini-book right"}>
+              <span>4.9</span>
+              <strong>Reader score</strong>
+            </Stack>
+            <Stack className={"floating-card top"}>Fresh picks every week</Stack>
+            <Stack className={"floating-card bottom"}>10K+ readers</Stack>
           </Stack>
         </Stack>
       </Container>
