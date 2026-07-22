@@ -38,7 +38,13 @@ export default function Events() {
           <Stack className={"events-info"}>
             {list.map((item) => (
               <article className={"events-info-frame"} key={item.productName}>
-                <img src={item.imagePath} alt={item.productName} />
+                <img
+                  src={item.imagePath}
+                  alt=""
+                  onError={(event) => {
+                    event.currentTarget.style.display = "none";
+                  }}
+                />
                 <div className={"events-desc"}>
                   <div className={"events-tag-row"}>
                     <span>{item.productType}</span>

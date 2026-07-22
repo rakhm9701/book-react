@@ -200,7 +200,7 @@ export default function HomeNavbar(props: HomeNavbarPorps) {
             <div className={"hero-orbit two"} />
             <Stack className={"hero-book-card"}>
               <span className={"book-label"}>Featured pick</span>
-              <img src="/img/atomicH.jpeg" alt="Atomic Habits" />
+              <img src="/img/atomicH.jpeg" alt="" />
               <Stack className={"book-info"}>
                 <strong>Atomic Habits</strong>
                 <span>Small changes, remarkable results.</span>

@@ -90,17 +90,10 @@ export default function Finished() {
         })}
         {!finishedOrders ||
           (finishedOrders.length === 0 && (
-            <Box
-              display={"flex"}
-              flexDirection={"row"}
-              justifyContent={"center"}
-              alignItems={"center"}
-            >
-              <img
-                src="/icons/noimage-list.svg"
-                alt=""
-                style={{ width: "300px", height: "300px" }}
-              />
+            <Box className="order-empty">
+              <img src="/icons/noimage-list.svg" alt="" />
+              <h3>No finished orders</h3>
+              <p>Completed deliveries will be saved here.</p>
             </Box>
           ))}
       </Stack>

@@ -6,6 +6,7 @@ import {
   MemberInput,
   MemberUpdateInput,
 } from "../../lib/types/member";
+import { clearAuthData, storeAccessToken, syncAuthHeader } from "./auth";
 
 class MemberService {
   private readonly path: string;
@@ -53,6 +54,7 @@ class MemberService {
       const member: Member = result.data.member;
       console.log("member:", member);
       localStorage.setItem("memberData", JSON.stringify(member));
+      storeAccessToken(result.data.accessToken);
 
       return member;
     } catch (err) {
@@ -71,6 +73,7 @@ class MemberService {
       const member: Member = result.data.member;
       console.log("member:", member);
       localStorage.setItem("memberData", JSON.stringify(member));
+      storeAccessToken(result.data.accessToken);
 
       return member;
     } catch (err) {
@@ -83,10 +86,11 @@ class MemberService {
   public async logout(): Promise<void> {
     try {
       const url = this.path + "/member/logout";
+      syncAuthHeader();
       const result = await axios.post(url, {}, { withCredentials: true });
       console.log(" logout:", result);
 
-      localStorage.removeItem("memberData");
+      clearAuthData();
     } catch (err) {
       console.log("Error, logout:", err);
       throw err;
@@ -103,13 +107,11 @@ class MemberService {
       formData.append("memberDesc", input.memberDesc || "");
       formData.append("memberImage", input.memberImage || "");
 
+      syncAuthHeader();
       const result = await axios(`${serverApi}/member/update`, {
         method: "POST",
         data: formData,
         withCredentials: true,
-        headers: {
-          "Context-Type": "multipart/form-data",
-        },
       });
 
       const member: Member = result.data;

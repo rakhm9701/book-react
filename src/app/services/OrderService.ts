@@ -7,6 +7,7 @@ import {
   OrderItemInput,
   OrderUpdateInput,
 } from "../../lib/types/order";
+import { syncAuthHeader } from "./auth";
 
 class OrderService {
   private readonly path: string;
@@ -27,6 +28,7 @@ class OrderService {
       });
 
       const url = `${this.path}/order/create`;
+      syncAuthHeader();
       const result = await axios.post(url, orderItems, {
         withCredentials: true,
       });
@@ -46,7 +48,10 @@ class OrderService {
       const url = `${this.path}/order/all`;
       const query = `?page=${input.page}&limit=${input.limit}&orderStatus=${input.orderStatus}`;
 
-      const result = await axios.get(url + query, { withCredentials: true });
+      syncAuthHeader();
+      const result = await axios.get(url + query, {
+        withCredentials: true,
+      });
       console.log("getMyOrders:", result);
       
       return result.data;
@@ -60,7 +65,10 @@ class OrderService {
   public async updateOrder(input: OrderUpdateInput): Promise<Order> {
     try {
       const url = `${this.path}/order/update`;
-      const result = await axios.post(url, input, { withCredentials: true });
+      syncAuthHeader();
+      const result = await axios.post(url, input, {
+        withCredentials: true,
+      });
       console.log("updateOrder:", result);
 
       return result.data

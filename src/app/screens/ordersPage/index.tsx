@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import "../../../css/order.css";
-import Divider from "../../components/divider";
 import { setFinishedOrders, setPauseOrders, setProcessOrders } from "./slice";
 import { Order, OrderInQuiry } from "../../../lib/types/order";
 import { Dispatch } from "@reduxjs/toolkit";
@@ -71,82 +70,92 @@ export default function OrdersPage() {
   return (
     <div className="order_page">
       <Container className={"order-container"}>
-        <Stack className="order-left">
-          <TabContext value={value}>
-            <Box className={"order-nav-frame"}>
-              <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-                <Tabs
-                  value={value}
-                  onChange={handleChange}
-                  aria-label="basic tabs example"
-                  className={"table_list"}
-                >
-                  <Tab label="PAUSED ORDERS" value={"1"} />
-                  <Tab label="PROCCESS ORDERS" value={"2"} />
-                  <Tab label="FINISHED ORDERS" value={"3"} />
-                </Tabs>
+        <Box className="orders-hero">
+          <span>ORDER SHELF</span>
+          <h1>Track your book orders</h1>
+          <p>
+            Follow pending payments, active deliveries and completed book
+            orders in one clean place.
+          </p>
+        </Box>
+        <Box className="orders-layout">
+          <Stack className="order-left">
+            <TabContext value={value}>
+              <Box className={"order-nav-frame"}>
+                <Box>
+                  <Tabs
+                    value={value}
+                    onChange={handleChange}
+                    aria-label="orders tabs"
+                    className={"table_list"}
+                  >
+                    <Tab label="Pending" value={"1"} />
+                    <Tab label="Processing" value={"2"} />
+                    <Tab label="Finished" value={"3"} />
+                  </Tabs>
+                </Box>
               </Box>
-            </Box>
-            <Paused setValue={setValue} />
-            <Proccess setValue={setValue} />
-            <Finished />
-          </TabContext>
-        </Stack>
-        <Stack className="order-right">
-          <Stack className={"order-top"}>
-            <div className="images">
-              <img
-                className="avatar"
-                src={
-                  authMember?.memberImage
-                    ? `${serverApi}/${authMember.memberImage}`
-                    : "/icons/default-user.svg"
-                }
-                alt=""
-              />
-              <img
-                className="user"
-                src={
-                  authMember?.memberType === MemberType.ADMIN
-                    ? "/icons/restaurant.svg"
-                    : "/icons/user-badge.svg"
-                }
-                alt=""
-              />
-            </div>
-            <p className="fullname">{authMember?.memberNick}</p>
-            <p className="member-type">{authMember?.memberType}</p>
-            <Divider height="2" width="332" bg="rgb(161, 161, 161)" />
-            <p className="address">
-              <LocationOnIcon style={{ marginRight: "6px" }} />{" "}
-              {authMember?.memberAddress
-                ? authMember.memberAddress
-                : "No Addresss"}
-            </p>
+              <Paused setValue={setValue} />
+              <Proccess setValue={setValue} />
+              <Finished />
+            </TabContext>
           </Stack>
-          <Stack className="order-bott">
-            <input
-              className="card-num"
-              type="text"
-              placeholder="Card number : 5243 4090 2002 7495"
-            />
-            <div className="card-box">
-              <input className="month" type="text" placeholder="07 / 24" />
-              <input className="cvc" type="text" placeholder="CVV : 010" />
-            </div>
-            <input
-              className="name"
-              type="text"
-              placeholder="Justin Robertson"
-            />
-            <div className="card-icon-box">
-              <img className="card-icon" src="/icons/western-card.svg" alt="" />
-              <img className="card-icon" src="/icons/paypal-card.svg" alt="" />
-              <img className="card-icon" src="/icons/master-card.svg" alt="" />
-              <img className="card-icon" src="/icons/visa-card.svg" alt="" />
-            </div>
+          <Stack className="order-right">
+            <Stack className={"order-top"}>
+              <div className="images">
+                <img
+                  className="avatar"
+                  src={
+                    authMember?.memberImage
+                      ? `${serverApi}/${authMember.memberImage}`
+                      : "/icons/default-user.svg"
+                  }
+                  alt=""
+                />
+                <img
+                  className="user"
+                  src={
+                    authMember?.memberType === MemberType.ADMIN
+                      ? "/icons/restaurant.svg"
+                      : "/icons/user-badge.svg"
+                  }
+                  alt=""
+                />
+              </div>
+              <p className="fullname">{authMember?.memberNick}</p>
+              <p className="member-type">{authMember?.memberType}</p>
+              <p className="address">
+                <LocationOnIcon style={{ marginRight: "6px" }} />{" "}
+                {authMember?.memberAddress
+                  ? authMember.memberAddress
+                  : "No address"}
+              </p>
+            </Stack>
+            <Stack className="order-bott">
+              <span>Payment card</span>
+              <input
+                className="card-num"
+                type="text"
+                placeholder="Card number"
+              />
+              <div className="card-box">
+                <input className="month" type="text" placeholder="07 / 24" />
+                <input className="cvc" type="text" placeholder="CVV" />
+              </div>
+              <input className="name" type="text" placeholder="Card holder" />
+              <div className="card-icon-box">
+                <img
+                  className="card-icon"
+                  src="/icons/western-card.svg"
+                  alt=""
+                />
+                <img className="card-icon" src="/icons/paypal-card.svg" alt="" />
+                <img className="card-icon" src="/icons/master-card.svg" alt="" />
+                <img className="card-icon" src="/icons/visa-card.svg" alt="" />
+              </div>
+            </Stack>
           </Stack>
-        </Stack>
+        </Box>
       </Container>
     </div>
   );

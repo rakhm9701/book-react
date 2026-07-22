@@ -169,17 +169,10 @@ export default function Paused(props: PausedOrdersProps) {
         })}
         {!pausedOrders ||
           (pausedOrders.length === 0 && (
-            <Box
-              display={"flex"}
-              flexDirection={"row"}
-              justifyContent={"center"}
-              alignItems={"center"}
-            >
-              <img
-                src="/icons/noimage-list.svg"
-                alt=""
-                style={{ width: "300px", height: "300px" }}
-              />
+            <Box className="order-empty">
+              <img src="/icons/noimage-list.svg" alt="" />
+              <h3>No pending orders</h3>
+              <p>Your next book order will appear here.</p>
             </Box>
           ))}
       </Stack>

@@ -3,7 +3,6 @@ import { Container, Stack, Box } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
 import FavoriteIcon from "@mui/icons-material/Favorite";
-import Divider from "../../components/divider";
 import Button from "@mui/material/Button";
 import Rating from "@mui/material/Rating";
 import { FreeMode, Navigation, Thumbs } from "swiper";
@@ -19,7 +18,7 @@ import { Product } from "../../../lib/types/product";
 import { useDispatch, useSelector } from "react-redux";
 import { retrieveChosenProduct, retrieveShop } from "./selecter";
 import { Dispatch } from "@reduxjs/toolkit";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import ProductService from "../../services/ProductService";
 import { Member } from "../../../lib/types/member";
 import MemberService from "../../services/MemberService";
@@ -47,7 +46,7 @@ interface ChosenProductsProps {
 }
 
 export default function ChosenProduct(props: ChosenProductsProps) {
-  const [likeTarget, setLikeTarget] = useState<boolean>(false)
+  const [likeTarget, setLikeTarget] = useState<boolean>(false);
   const { onAdd } = props;
   const { setChosenProduct } = actionDispatch(useDispatch());
   const { setShop } = actionDispatch(useDispatch());
@@ -80,17 +79,23 @@ export default function ChosenProduct(props: ChosenProductsProps) {
   const likeHandlers = async (productId: string) => {
     try {
       const product = new ProductService();
-      const result = await product.getlikes(productId);
-      setLikeTarget(likeTarget => !likeTarget)
+      await product.getlikes(productId);
+      setLikeTarget((likeTarget) => !likeTarget);
     } catch (err) {}
   };
 
   if (!chosenProduct) return null;
   return (
     <div className={"chosen-product"}>
+      <Link className={"back-to-products"} to="/products">
+        ← Back to Products
+      </Link>
       <Box className={"title"}>Product Detail</Box>
       <Container className={"product-container"}>
-        <Stack className={"chosen-product-slider"}>
+        <Stack
+          className={"chosen-product-slider"}
+          data-title={chosenProduct.productName}
+        >
           <Swiper
             loop={true}
             spaceBetween={10}
@@ -102,7 +107,14 @@ export default function ChosenProduct(props: ChosenProductsProps) {
               const imagePath = `${serverApi}/${ele}`;
               return (
                 <SwiperSlide key={index}>
-                  <img className="slider-image" src={imagePath} />
+                  <img
+                    className="slider-image"
+                    src={imagePath}
+                    alt=""
+                    onError={(event) => {
+                      event.currentTarget.style.opacity = "0";
+                    }}
+                  />
                 </SwiperSlide>
               );
             })}
@@ -119,7 +131,6 @@ export default function ChosenProduct(props: ChosenProductsProps) {
               <Rating name="half-rating" defaultValue={2.5} precision={0.5} />
               <div className={"evaluation-box"}>
                 <Button
-                  style={{ marginRight: "15px" }}
                   onClick={() => likeHandlers(chosenProduct?._id)}
                 >
                   <FavoriteIcon
@@ -141,9 +152,8 @@ export default function ChosenProduct(props: ChosenProductsProps) {
             <p className={"product-desc"}>
               {chosenProduct.productDesc
                 ? chosenProduct.productDesc
-                : "No desc"}
+                : "Description is not available yet."}
             </p>
-            <Divider height="1" width="100%" bg="#000000" />
             <div className={"product-price"}>
               <span>Price:</span>
               <span>${chosenProduct.productPrice}</span>
@@ -171,30 +181,31 @@ export default function ChosenProduct(props: ChosenProductsProps) {
 
         <Stack className={"other-info"}>
           <Box className={"extra-info"}>
-            <span className={"info"}>Author:{chosenProduct.productAuthor}</span>
+            <span className={"label"}>Author</span>
+            <strong>{chosenProduct.productAuthor}</strong>
           </Box>
 
           <Box className={"extra-info"}>
-            <span className={"info"}>
-              Category:{chosenProduct.productCollection}
-            </span>
+            <span className={"label"}>Category</span>
+            <strong>{chosenProduct.productCollection}</strong>
           </Box>
 
           <Box className={"extra-info"}>
-            <span className={"info"}> Size: {chosenProduct.productSize}</span>
+            <span className={"label"}>Book Size</span>
+            <strong>{chosenProduct.productSize}</strong>
+          </Box>
+
+          <Box className={"extra-info description"}>
+            <span className={"label"}>Description</span>
+            <strong>
+              {chosenProduct.productDesc || "Description is not available yet."}
+            </strong>
           </Box>
 
           <Box className={"extra-info"}>
-            <span className={"info"}>
-              Description:{chosenProduct.productDesc}
-            </span>
+            <span className={"label"}>Return Policy</span>
+            <strong>14-day Returns</strong>
           </Box>
-
-          <Box className={"extra-info"}>
-            <span className={"info"}> 14-day Returns</span>
-          </Box>
-
-          <Box></Box>
         </Stack>
       </Container>
     </div>

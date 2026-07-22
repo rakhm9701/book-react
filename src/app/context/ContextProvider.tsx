@@ -2,10 +2,14 @@ import React, { ReactNode, useState } from "react";
 import Cookies from "universal-cookie";
 import { Member } from "../../lib/types/member";
 import { GlobalContext } from "../hooks/useGlobals";
+import { getAccessToken, syncAuthHeader } from "../services/auth";
 
 const ContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const cookeis = new Cookies();
-  if (!cookeis.get("accessToken")) localStorage.removeItem("memberData");
+  if (!cookeis.get("accessToken") && !getAccessToken()) {
+    localStorage.removeItem("memberData");
+  }
+  syncAuthHeader();
 
   const [authMember, setAuthMember] = useState<Member | null>(
     localStorage.getItem("memberData")

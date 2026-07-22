@@ -54,7 +54,7 @@ export default function NewBooks(props: ChosenProductsProps) {
                     >
                       <img
                         src={imagePath}
-                        alt={product.productName}
+                        alt=""
                         onError={(event) => {
                           event.currentTarget.style.display = "none";
                         }}

@@ -12,6 +12,7 @@ import { Messages, serverApi } from "../../../lib/config";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import { useGlobals } from "../../hooks/useGlobals";
 import OrderService from "../../services/OrderService";
+import { clearAuthData, getAccessToken } from "../../services/auth";
 //BasketProps
 interface BasketProps {
   cartItems: CartItem[];
@@ -24,7 +25,7 @@ interface BasketProps {
 // Basket function
 export default function Basket(props: BasketProps) {
   const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = props;
-  const { authMember, setOrderBuilder } = useGlobals();
+  const { authMember, setAuthMember, setOrderBuilder } = useGlobals();
   const history = useHistory();
   const itemsPrice: number = cartItems.reduce(
     (a: number, c: CartItem) => a + c.quantity * c.price,
@@ -52,7 +53,11 @@ export default function Basket(props: BasketProps) {
   // procceedOrderHandler
   const procceedOrderHandler = async () => {
     try {
-      if (!authMember) throw new Error(Messages.error2);
+      if (!authMember || !getAccessToken()) {
+        clearAuthData();
+        setAuthMember(null);
+        throw new Error(Messages.error2);
+      }
 
       const order = new OrderService();
       await order.createOrder(cartItems);

@@ -2,6 +2,7 @@ import axios from "axios";
 import { serverApi } from "../../lib/config";
 import { Product, ProductInQuery } from "../../lib/types/product";
 import { Like } from "../../lib/types/like";
+import { syncAuthHeader } from "./auth";
 
 class ProductService {
   private readonly path: string;
@@ -32,7 +33,10 @@ class ProductService {
   public async getProduct(productId: string): Promise<Product> {
     try {
       const url = `${this.path}/product/${productId}`;
-      const result = await axios.get(url, { withCredentials: true });
+      syncAuthHeader();
+      const result = await axios.get(url, {
+        withCredentials: true,
+      });
       console.log("getProduct:", result);
 
       return result.data;
@@ -46,7 +50,10 @@ class ProductService {
   public async getlikes(productId: string): Promise<Like> {
     try {
       const url = `${this.path}/like/${productId}`;
-      const result = await axios.get(url, { withCredentials: true });
+      syncAuthHeader();
+      const result = await axios.get(url, {
+        withCredentials: true,
+      });
 
       return result.data;
     } catch (err) {

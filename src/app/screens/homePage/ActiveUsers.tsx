@@ -51,7 +51,7 @@ export default function ActiveUsers() {
                     <div className={"reader-avatar"}>
                       <img
                         src={imagePath}
-                        alt={member.memberNick}
+                        alt=""
                         onError={hideBrokenImage}
                       />
                     </div>

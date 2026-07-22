@@ -138,17 +138,10 @@ export default function Proccess(props: ProcessOrdersProps) {
         })}
         {!processOrders ||
           (processOrders.length === 0 && (
-            <Box
-              display={"flex"}
-              flexDirection={"row"}
-              justifyContent={"center"}
-              alignItems={"center"}
-            >
-              <img
-                src="/icons/noimage-list.svg"
-                alt=""
-                style={{ width: "300px", height: "300px" }}
-              />
+            <Box className="order-empty">
+              <img src="/icons/noimage-list.svg" alt="" />
+              <h3>No processing orders</h3>
+              <p>Paid orders will move into this shelf.</p>
             </Box>
           ))}
       </Stack>

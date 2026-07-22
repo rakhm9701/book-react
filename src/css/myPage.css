@@ -1,102 +1,252 @@
 .user-page {
   width: 100%;
-  height: auto;
+  min-height: 100vh;
   display: flex;
-  background: #f8f8ff;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(222, 187, 139, 0.34), transparent 34%),
+    linear-gradient(180deg, #f7f0e5 0%, #fff9ef 52%, #f2eadf 100%);
 }
 
-.user-page .css-heg063-MuiTabs-flexContainer {
-  flex-direction: column;
-}
-
-.user-page .css-mn3ro6-MuiTabs-indicator {
-  height: 0px;
-  width: 0px;
-}
-
-.user-page .css-1ujnqem-MuiTabs-root {
-  width: 100%;
+.user-page > .MuiContainer-root {
+  width: min(1280px, calc(100% - 64px));
+  max-width: none;
+  margin: 0 auto;
+  padding: 156px 0 92px;
 }
 
 .user-page .my-page-frame {
   width: 100%;
   height: auto;
-  display: flex;
-  flex-direction: row;
-  padding: 50px 0 50px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(360px, 0.65fr);
+  gap: 30px;
+  padding: 0;
 }
 
-.my-page-frame .my-page-left {
-  width: 70%;
+.my-page-frame .my-page-left,
+.my-page-frame .my-page-right {
+  width: 100%;
   height: auto;
   display: flex;
   flex-direction: column;
 }
 
 .my-page-left .menu-name {
-  width: 100%;
-  height: 70px;
+  width: fit-content;
+  height: auto;
+  margin-bottom: 18px;
+  padding: 10px 18px;
   display: flex;
   justify-content: center;
-  border-bottom: 1px solid #f8f8ff;
+  color: #9b561c;
+  background: rgba(222, 187, 139, 0.24);
+  border-radius: 999px;
   font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 45px;
-  color: #f8f8ff;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .my-page-left .menu-content {
-  margin-top: 10px;
   width: 100%;
   height: auto;
   display: flex;
   flex-direction: column;
 }
 
-.my-page-left .write-content {
-  margin-top: 10px;
+.user-page .settings {
+  width: 100%;
+  height: auto;
+  padding: 38px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 250, 242, 0.9);
+  border: 1px solid rgba(89, 65, 43, 0.12);
+  border-radius: 38px;
+  box-shadow: 0 24px 70px rgba(54, 35, 18, 0.1);
+}
+
+.user-page .settings .title {
+  margin-bottom: 28px;
+  color: #21150d;
+  font-family: "Libre Baskerville", "Poppins", serif;
+  font-size: clamp(42px, 4.5vw, 70px);
+  font-weight: 800;
+  line-height: 1.06;
+  text-align: left;
+  text-transform: capitalize;
+}
+
+.user-page .settings .member-media-frame {
+  margin: 0 0 26px;
+  padding: 22px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background:
+    linear-gradient(135deg, rgba(33, 21, 13, 0.94), rgba(82, 54, 30, 0.9)),
+    #21150d;
+  border-radius: 30px;
+  box-shadow: 0 20px 54px rgba(54, 35, 18, 0.14);
+}
+
+.user-page .settings .member-media-frame .mb-image {
+  width: 118px;
+  height: 118px;
+  flex-shrink: 0;
+  object-fit: cover;
+  background: #eadcc8;
+  border: 6px solid rgba(255, 250, 242, 0.22);
+  border-radius: 30px;
+}
+
+.user-page .settings .media-change-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-page .settings .media-change-box span {
+  color: #fffaf2;
+  font-family: "Poppins";
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.user-page .settings .media-change-box p {
+  margin: 8px 0 16px;
+  color: rgba(255, 250, 242, 0.68);
+  font-family: "Poppins";
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.user-page .settings .up-del-box {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fffaf2;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+}
+
+.user-page .settings .up-del-box button {
+  min-width: 54px;
+  width: 54px;
+  height: 54px;
+  color: #9b561c;
+  border-radius: 18px;
+}
+
+.user-page .settings .up-del-box input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.user-page .settings .input-frame {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.user-page .settings .short-input,
+.user-page .settings .long-input {
   width: 100%;
   height: auto;
   display: flex;
   flex-direction: column;
 }
 
-.user-page .menu-content .post-content {
-  margin-top: 10px;
+.user-page .settings .spec-label {
+  margin: 0 0 10px;
+  color: #21150d;
+  font-family: "Poppins";
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.user-page .settings .spec-input,
+.user-page .settings .spec-textarea {
+  position: relative;
   width: 100%;
-  height: auto;
+  border: 1px solid rgba(89, 65, 43, 0.12);
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: none;
+  border-radius: 22px;
+  font-family: "Poppins";
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #21150d;
+  outline: none;
+}
+
+.user-page .settings .spec-input {
+  height: 66px;
+  margin: 0 0 22px;
+  padding: 0 22px;
+}
+
+.user-page .settings .spec-textarea {
+  min-height: 190px;
+  margin: 0;
+  padding: 20px 22px;
+  resize: vertical;
+}
+
+.user-page .settings .spec-input:focus,
+.user-page .settings .spec-textarea:focus {
+  border-color: rgba(155, 86, 28, 0.48);
+  box-shadow: 0 0 0 4px rgba(155, 86, 28, 0.08);
+}
+
+.user-page .settings .save-box {
   display: flex;
-  flex-direction: column;
+  justify-content: flex-end;
+  margin-top: 26px;
+}
+
+.user-page .settings .save-box button {
+  min-width: 190px;
+  height: 58px;
+  color: #fffaf2;
+  background: #9b561c !important;
+  border-radius: 999px;
+  box-shadow: 0 16px 34px rgba(155, 86, 28, 0.2);
+  font-family: "Poppins";
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
 }
 
 .my-page-frame .my-page-right {
-  margin-left: 30px;
-  width: 30%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
+  margin: 46px 0 0;
 }
 
 .user-page .order-info-box {
-  position: relative;
-  padding: 20px;
+  position: sticky;
+  top: 128px;
   width: 100%;
-  height: auto;
+  min-height: 620px;
+  padding: 36px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: #f6f2ff;
-  box-shadow: 15px 14px 4px rgba(0, 0, 0, 0.25),
-    inset -1px 0px 16px 13px rgb(24 23 112 / 20%);
-  border-radius: 16px;
-}
-
-.user-page .order-info-box .settings-btn {
-  position: absolute;
-  top: 6%;
-  right: 19%;
-  cursor: pointer;
+  background:
+    linear-gradient(160deg, rgba(33, 21, 13, 0.92), rgba(94, 62, 32, 0.88)),
+    #21150d;
+  border: 1px solid rgba(255, 250, 242, 0.12);
+  box-shadow: 0 30px 90px rgba(54, 35, 18, 0.24);
+  border-radius: 42px;
 }
 
 .user-page .order-info-box .order-user-img {
@@ -107,361 +257,126 @@
 }
 
 .user-page .order-info-box .order-user-img .order-user-avatar {
-  width: 150px;
-  height: 150px;
-  filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
-  border-radius: 37px;
+  width: 172px;
+  height: 172px;
+  object-fit: cover;
+  background: #eadcc8;
+  border: 8px solid rgba(255, 250, 242, 0.22);
+  filter: none;
+  border-radius: 42px;
 }
 
 .user-page .order-info-box .order-user-icon-box {
   position: absolute;
-  padding: 5px;
-  width: 37px;
-  height: 37px;
-  top: 81%;
-  right: 0;
+  right: -8px;
+  bottom: -8px;
+  width: 54px;
+  height: 54px;
+  padding: 10px;
   display: flex;
-  background: rgb(209 209 209 / 33%);
-  border-radius: 37px;
+  align-items: center;
+  justify-content: center;
+  background: #fffaf2;
+  border-radius: 50%;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+}
+
+.user-page .order-info-box .order-user-icon-box img {
+  width: 28px;
+  height: 28px;
 }
 
 .user-page .order-info-box .order-user-name {
-  margin-top: 10px;
-  font-family: "Commissioner";
-  font-style: normal;
-  font-weight: 500;
-  font-size: 28px;
-  line-height: 36px;
-  color: #08090d;
+  margin-top: 28px;
+  color: #fffaf2;
+  font-family: "Libre Baskerville", "Poppins", serif;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
 }
 
 .user-page .order-info-box .order-user-prof {
-  font-family: "Commissioner";
-  font-style: normal;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 36px;
-  color: #a1a1a1;
+  margin-top: 10px;
+  color: rgba(255, 250, 242, 0.7);
+  font-family: "Poppins";
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
 }
 
 .user-page .order-info-box .user-media-box {
-  margin-top: 10px;
-  width: 60%;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.user-page .order-info-box .user-desc {
   margin-top: 30px;
-  width: 90%;
-  display: flex;
-  justify-content: center;
-  font-family: "DM Sans";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
-  color: #616164;
-}
-
-.user-page .order-info-box .css-1e3kzd4-MuiButtonBase-root-MuiButton-root {
-  margin-top: 15px;
-  min-width: 90%;
-  height: 44px;
-  text-transform: capitalize;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 25px;
-  line-height: 38px;
-  color: #f8f8ff;
-}
-
-.user-page .menu-box img {
-  width: 25px;
-}
-
-.user-page .menu-box span {
-  margin-left: 30px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 25px;
-  line-height: 38px;
-  color: #000000;
-}
-
-.user-page .settings {
-  width: 95%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.user-page .settings .title {
-  color: rgb(17, 17, 17);
-  font-family: Prata;
-  font-size: 48px;
-  font-weight: 400;
-  line-height: 65px;
-  letter-spacing: 0%;
-  text-align: center;
-  text-transform: capitalize;
-}
-
-.user-page .settings .input-frame {
   width: 100%;
-  height: auto;
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 14px;
 }
 
-.user-page .settings .short-input {
-  width: 49%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.user-page .settings .long-input {
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-.user-page .settings .spec-label {
-  font-family: "Source Serif Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 25px;
-  color: #f8f8ff;
-}
-
-.user-page .settings .spec-input {
-  position: relative;
-  margin-top: 10px;
-  padding-left: 20px;
-  width: 100%;
-  height: 54px;
-  border: none;
-  background: #f7f7f7;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
-}
-
-.user-page .settings .spec-textarea {
-  position: relative;
-  margin-top: 10px;
-  padding: 20px;
-  width: 100%;
-  height: 200px;
-  border: none;
-  background: #f7f7f7;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
-}
-
-.user-page .settings .member-media-frame {
-  margin-top: 25px;
-  position: relative;
+.user-page .order-info-box .user-media-box svg {
+  width: 46px;
+  height: 46px;
   padding: 10px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  border-radius: 5px;
-}
-
-.user-page .settings .member-media-frame .mb-image {
-  width: 100px;
-  height: 100px;
+  color: #21150d;
+  background: #fffaf2;
   border-radius: 50%;
 }
 
-.user-page .settings .media_change-box {
-  position: relative;
-  margin-left: 20px;
-  width: auto;
-  height: 100%;
+.user-page .order-info-box .user-desc {
+  width: 100%;
+  margin: 34px 0 0;
+  padding: 22px;
   display: flex;
-  flex-direction: column;
-}
-
-.user-page .settings .media-change-box span {
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
+  justify-content: center;
+  color: rgba(255, 250, 242, 0.82);
+  background: rgba(255, 250, 242, 0.08);
+  border: 1px solid rgba(255, 250, 242, 0.1);
+  border-radius: 24px;
+  font-family: "Poppins";
   font-size: 16px;
-  line-height: 18px;
-  color: #140342;
-}
-
-.user-page .settings .media-change-box p {
-  margin: 10px 0px 14px 0px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 16px;
-  color: #4f547b;
-}
-
-.user-page .settings .up-del-box {
-  position: relative;
-  width: 37px;
-  height: 37px;
-  display: flex;
-  background: #cbcbcb;
-  border-radius: 8px;
-  justify-content: center;
-  align-items: center;
-}
-
-.user-page .settings .up-del-box input {
-  position: absolute;
-  width: 20px;
-  height: 16px;
-  padding: 0;
-  background: red;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-}
-
-.user-page .settings .save-box {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 25px;
-}
-
-/**  ARTICLES **/
-.user-page .articles .title {
-  color: rgb(17, 17, 17);
-  font-family: Prata;
-  font-size: 48px;
-  font-weight: 400;
-  line-height: 65px;
-  letter-spacing: 0%;
+  font-weight: 600;
+  line-height: 1.7;
   text-align: center;
-  text-transform: capitalize;
 }
 
-.user-page .articles .article-frame {
-  margin-top: 55px;
-  width: 1320px;
-  height: 600px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  border-radius: 15px;
-}
+@media (max-width: 900px) {
+  .user-page > .MuiContainer-root {
+    width: calc(100% - 28px);
+    padding: 118px 0 56px;
+  }
 
-.user-page .articles .article-frame .article {
-  margin-top: 35px;
-  width: 1320px;
-  height: 450px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border-radius: 15px;
-}
+  .user-page .my-page-frame {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
 
-.user-page .articles .short-frame .category-input {
-  margin-left: 100px;
-  width: 520px;
-  height: 40px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-}
+  .user-page .settings {
+    padding: 24px;
+    border-radius: 30px;
+  }
 
-.user-page .articles .short-frame .category-input .spec-label {
-  width: 170px;
-  height: 34px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
-  background: #f7f7f7;
-}
+  .user-page .settings .input-frame {
+    flex-direction: column;
+    gap: 0;
+  }
 
-.user-page .articles .article .title-frame {
-  margin-left: 100px;
-  width: 520px;
-  height: 44px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-evenly;
-  align-items: center;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
-  background: #f7f7f7;
-}
+  .user-page .settings .member-media-frame {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 
-.user-page .articles .article .desc-frame {
-  margin-left: 100px;
-  width: 520px;
-  height: 194px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-evenly;
-  align-items: center;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
-  background: #f7f7f7;
-}
+  .my-page-frame .my-page-right {
+    margin: 0;
+  }
 
-.user-page .articles .article .desc-frame .long-input {
-  width: 400px;
-  height: 70px;
-  display: flex;
-  justify-content: space-between;
-}
-
-.user-page .articles .article .desc-frame .long-input .spec-textarea {
-  margin-left: 20px;
-  width: 600px;
-  height: 110px;
-  display: flex;
-  justify-content: space-between;
-  background: #f7f7f7;
-}
-
-.user-page .articles .img-box {
-  width: auto;
-  height: 200px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-
-}
-
-.user-page .articles .img-box .mb-image {
-  width: 600px;
-  height: 450px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-
-}
-
-.user-page .articles .img-box .save {
-  display: flex;
-  justify-content: space-evenly;
+  .user-page .order-info-box {
+    position: relative;
+    top: auto;
+    min-height: auto;
+    padding: 28px;
+    border-radius: 30px;
+  }
 }
